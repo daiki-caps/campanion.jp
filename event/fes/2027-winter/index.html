@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800;900&family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet" />
 <style>
+a.btn-ticket{text-decoration:none}
 :root{--ink:#0A0A0A;--paper:#FFFFFF;--mist:#F2F2F2;--line:#0A0A0A;--sub:#4A4A4A;--accent:#E23E14}
 *{box-sizing:border-box;margin:0;padding:0}
 html{overscroll-behavior-y:contain;scroll-behavior:smooth}
@@ -359,7 +360,7 @@ body.ptr-dragging{user-select:none;-webkit-user-select:none}
 <p class="disp">Join Us</p>
 <h2>同じ大学の外に、一生の仲間を見つけよう。</h2>
 <p>1人参加でも大丈夫。公式LINEから1分で予約可能です！（先着順）。</p>
-<button type="button" class="btn-ticket" id="open-line-modal">参加する（公式LINEへ） <span class="circle">&#8599;</span></button>
+<a class="btn-ticket" href="https://lin.ee/6fqau7K" target="_blank" rel="noopener">参加する（公式LINEへ） <span class="circle">&#8599;</span></a>
 </div>
 </div>
 </section>
@@ -386,20 +387,14 @@ body.ptr-dragging{user-select:none;-webkit-user-select:none}
 <h2>おわりに</h2>
 <p>大学の枠を超えて、ライブや笑いをきっかけに「また会おう」と言える仲間に出会ってほしい。2月6日、高田馬場で待っている。</p>
 </div>
-<button type="button" class="btn-ticket" data-open-line>公式LINEで参加を申し込む <span class="circle">&#8599;</span></button>
+<a class="btn-ticket" href="https://lin.ee/6fqau7K" target="_blank" rel="noopener">公式LINEで参加を申し込む <span class="circle">&#8599;</span></a>
 </div>
 <p class="foot-mark">CAPS</p>
 <p class="foot-small">主催：学生団体CAPS</p>
 </div>
 </footer>
 
-<div id="line-modal" role="dialog" aria-modal="true" aria-labelledby="line-modal-title">
-<div class="modal-card">
-<h3 id="line-modal-title">公式LINE 参加申し込み</h3>
-<p>お申し込みの受付は近日開始予定です。<br />開始までもう少しお待ちください！</p>
-<button type="button" id="close-line-modal">閉じる</button>
-</div>
-</div>
+
 <script>
 (function(){
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -469,12 +464,6 @@ body.ptr-dragging{user-select:none;-webkit-user-select:none}
   [].slice.call(document.querySelectorAll('.faq-item')).forEach(function(it){
     var q=it.querySelector('.faq-q'); q.addEventListener('click',function(){ var o=it.classList.toggle('open'); q.setAttribute('aria-expanded',o?'true':'false'); });
   });
-
-  // LINEモーダル
-  var modal=document.getElementById('line-modal');
-  [].slice.call(document.querySelectorAll('#open-line-modal,[data-open-line]')).forEach(function(b){ b.addEventListener('click',function(){ modal.classList.add('show'); }); });
-  document.getElementById('close-line-modal').addEventListener('click',function(){ modal.classList.remove('show'); });
-  modal.addEventListener('click',function(e){ if(e.target===modal) modal.classList.remove('show'); });
 
   // キラキラ：背景から常に浮かび上がる＋クリックで放出
   var cv=document.createElement('canvas'); cv.id='sparkle-layer'; cv.setAttribute('aria-hidden','true'); document.body.appendChild(cv);
